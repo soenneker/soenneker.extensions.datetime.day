@@ -1,6 +1,5 @@
 using System.Diagnostics.Contracts;
 using Soenneker.Enums.DayOfWeek;
-using Soenneker.Enums.UnitOfTime;
 
 namespace Soenneker.Extensions.DateTime.Day;
 
@@ -25,7 +24,7 @@ public static partial class DateTimeDayExtension
     [Pure]
     public static System.DateTime ToStartOfDay(this System.DateTime dateTime)
     {
-        return dateTime.ToStartOf(UnitOfTime.Day);
+        return new System.DateTime(dateTime.Date.Ticks, dateTime.Kind);
     }
 
     /// <summary>
@@ -40,7 +39,7 @@ public static partial class DateTimeDayExtension
     [Pure]
     public static System.DateTime ToEndOfDay(this System.DateTime dateTime)
     {
-        return dateTime.ToEndOf(UnitOfTime.Day);
+        return dateTime.ToStartOfDay().AddDays(1).AddTicks(-1);
     }
 
     /// <summary>
