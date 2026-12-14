@@ -223,6 +223,9 @@ public static partial class DateTimeDayExtension
         System.DateTime utcInstant = utc.Kind == System.DateTimeKind.Utc
             ? utc
             : System.DateTime.SpecifyKind(utc, System.DateTimeKind.Utc);
+        if (ReferenceEquals(timeZoneInfo, System.TimeZoneInfo.Utc))
+            return utcInstant.Date.AddDays(dayOffset);
+
         System.DateTime local = System.TimeZoneInfo.ConvertTimeFromUtc(utcInstant, timeZoneInfo);
         System.DateTime boundary = System.DateTime.SpecifyKind(local.Date.AddDays(dayOffset), System.DateTimeKind.Unspecified);
 
