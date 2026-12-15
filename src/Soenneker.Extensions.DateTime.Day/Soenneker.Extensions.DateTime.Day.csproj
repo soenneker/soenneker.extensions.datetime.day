@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Enums.DayOfWeek" Version="11.0.822" />
-        <PackageReference Include="Soenneker.Extensions.DateTime" Version="11.0.1910" />
+        <PackageReference Include="Soenneker.Extensions.DateTime" Version="11.0.1911" />
     </ItemGroup>
 </Project>
