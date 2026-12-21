@@ -224,7 +224,7 @@ public static partial class DateTimeDayExtension
             ? utc
             : System.DateTime.SpecifyKind(utc, System.DateTimeKind.Utc);
         if (ReferenceEquals(timeZoneInfo, System.TimeZoneInfo.Utc))
-            return utcInstant.Date.AddDays(dayOffset);
+            return utcInstant.Date.AddTicks(dayOffset * System.TimeSpan.TicksPerDay);
 
         System.DateTime local = System.TimeZoneInfo.ConvertTimeFromUtc(utcInstant, timeZoneInfo);
         System.DateTime boundary = System.DateTime.SpecifyKind(local.Date.AddDays(dayOffset), System.DateTimeKind.Unspecified);
