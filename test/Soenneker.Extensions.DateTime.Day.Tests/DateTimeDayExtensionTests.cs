@@ -223,5 +223,20 @@ public class DateTimeDayExtensionTests : UnitTest
         result.Should().NotBeNull();
         result.ToString().Should().Be(dayOfWeek.ToString());
     }
-}
 
+    [Test]
+    public void Boundary_cache_distinguishes_zones_with_the_same_id()
+    {
+        var instant = new System.DateTime(2024, 1, 1, 12, 0, 0, System.DateTimeKind.Utc);
+        var first = System.TimeZoneInfo.CreateCustomTimeZone("Test", System.TimeSpan.FromHours(1), "Test", "Test");
+        var second = System.TimeZoneInfo.CreateCustomTimeZone("Test", System.TimeSpan.FromHours(2), "Test", "Test");
+
+        foreach (var zone in new[] { first, first, second, second, first })
+        {
+            var result = instant.ToStartOfTzDay(zone);
+            var midnight = new System.DateTime(2024, 1, 1);
+            if (result.Ticks != midnight.Ticks - zone.BaseUtcOffset.Ticks || result.Kind != System.DateTimeKind.Utc)
+                throw new System.InvalidOperationException("Incorrect UTC boundary for the supplied zone.");
+        }
+    }
+}
