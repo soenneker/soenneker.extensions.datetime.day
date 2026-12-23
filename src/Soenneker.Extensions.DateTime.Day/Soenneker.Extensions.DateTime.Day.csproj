@@ -48,6 +48,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.TimeZoneInfos" Version="11.0.41" />
         <PackageReference Include="Soenneker.Enums.DayOfWeek" Version="11.0.824" />
-        <PackageReference Include="Soenneker.Extensions.DateTime" Version="11.0.1924" />
+        <PackageReference Include="Soenneker.Extensions.DateTime" Version="11.0.1925" />
     </ItemGroup>
 </Project>
